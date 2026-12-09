@@ -87,7 +87,8 @@ public class ExpensesLauncher extends Application {
         TextField fDesc = new TextField();
         fDesc.setPromptText("Description");
 
-        VBox vAddFields = new VBox(fId, fPr, fCat, fDesc, createAddBtn(fId, fPr, fCat, fDesc));
+        VBox vAddFields = new VBox(fId, fPr, fCat, fDesc,
+                createAddBtn(fId, fPr, fCat, fDesc));
         vAddFields.setSpacing(5);
         vAddFields.setPadding(new Insets(5));
 
@@ -117,8 +118,8 @@ public class ExpensesLauncher extends Application {
                 fPr.clear();
                 fCat.clear();
                 fDesc.clear();
-            } catch (NumberFormatException exc) {
-                System.out.printf("Invalid values: %s", exc.getMessage());
+            } catch (NumberFormatException ex) {
+                System.out.printf("Invalid values: %s", ex.getMessage());
             }
 
         });
@@ -127,14 +128,34 @@ public class ExpensesLauncher extends Application {
     }
 
     public Node createRemove() {
-        Button removeBtn = new Button("Remove");
         TextField tRId = new TextField();
         tRId.setPromptText("ID");
 
-        VBox vRemove = new VBox(tRId, removeBtn);
+        VBox vRemove = new VBox(tRId,createRemoveBtn(tRId));
         vRemove.setPadding(new Insets(5));
         vRemove.setSpacing(5);
 
         return vRemove;
+    }
+
+    public Button createRemoveBtn(TextField tRId) {
+        Button removeBtn = new Button("Remove");
+
+        removeBtn.setOnAction(e -> {
+            String idStr = tRId.getText().trim();
+
+            if (idStr.isEmpty()) {
+                return;
+            }
+
+            try {
+                int id = Integer.parseInt(idStr);
+                tableItems.remove(id);
+            } catch (NumberFormatException ex) {
+                System.out.printf("Invalid id value: %s", ex.getMessage());
+            }
+        });
+
+        return removeBtn;
     }
 }
